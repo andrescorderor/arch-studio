@@ -13,7 +13,11 @@ export function PortfoliosIndex() {
 
   return (
     <>
-      <Seo title={t('seo.portfolios.title')} description={t('seo.portfolios.description')} path="/portafolios" />
+      <Seo
+        title={t("seo.portfolios.title")}
+        description={t("seo.portfolios.description")}
+        path="/portafolios"
+      />
       <section className="mx-auto max-w-screen-2xl px-5 pb-28 pt-36 md:px-7 md:pt-44">
         <p className="text-xs font-medium tracking-[.12em] text-[var(--primary)]">
           Medelsa. · {t('home.featuredBadge')}
@@ -29,8 +33,11 @@ export function PortfoliosIndex() {
         <div className="mt-16 grid gap-5 md:mt-24 md:grid-cols-2 lg:grid-cols-3">
           {portfolios.map((p, i) => {
             const slug = normalizePortfolioId(p.id);
-            const catProjects = projects.filter((x) => normalizePortfolioId(x.portfolio) === slug);
-            const cover = p.coverImage || catProjects[0]?.coverImage || '/images/hero.png';
+            const catProjects = projects.filter(
+              (x) => normalizePortfolioId(x.portfolio) === slug,
+            );
+            const cover =
+              p.coverImage || catProjects[0]?.coverImage || "/images/hero.png";
             return (
               <Link
                 key={p.id}
@@ -73,7 +80,15 @@ export function PortfoliosIndex() {
 }
 
 /** Retícula arquitectónica escalonada 2 columnas (diseño v0 por defecto). */
-function EditorialLayout({ projects, pid, lang }: { projects: ArchitecturalProject[]; pid: string; lang: string }) {
+function EditorialLayout({
+  projects,
+  pid,
+  lang,
+}: {
+  projects: ArchitecturalProject[];
+  pid: string;
+  lang: string;
+}) {
   return (
     <div className="mt-16 grid gap-x-5 gap-y-14 md:grid-cols-2">
       {projects.map((p, idx) => (
@@ -140,7 +155,7 @@ export function PortfolioPage() {
             to="/portafolios"
             className="inline-flex min-h-12 items-center gap-2 text-xs font-medium uppercase tracking-wide text-[#6b7078] transition-colors hover:text-[var(--primary)]"
           >
-            ← {t('portfolios.allPortfolios')}
+            ← {t("portfolios.allPortfolios")}
           </Link>
           <p className="mt-12 text-xs font-medium tracking-[.12em] text-[var(--primary)]">
             Medelsa. · 0{portfolioIdx + 1} / 0{portfolios.length}
@@ -168,12 +183,16 @@ export function ProjectPage() {
   const lang = i18n.language;
   const { portfolios, projects, loading } = useSiteData();
   const normalizedPid = normalizePortfolioId(pid);
-  const portfolio = portfolios.find((p) => normalizePortfolioId(p.id) === normalizedPid);
+  const portfolio = portfolios.find(
+    (p) => normalizePortfolioId(p.id) === normalizedPid,
+  );
   const project = projects.find(
-    (p) => p.id === projectId && normalizePortfolioId(p.portfolio) === normalizedPid
+    (p) =>
+      p.id === projectId && normalizePortfolioId(p.portfolio) === normalizedPid,
   );
 
-  if (!loading && (!project || !portfolio)) return <Navigate to="/portafolios" replace />;
+  if (!loading && (!project || !portfolio))
+    return <Navigate to="/portafolios" replace />;
   if (!project || !portfolio) return null;
 
   const title = loc(project.title, lang);
@@ -186,8 +205,8 @@ export function ProjectPage() {
         image={project.coverImage}
         path={`/portafolios/${normalizedPid}/${project.id}`}
         jsonLd={{
-          '@context': 'https://schema.org',
-          '@type': 'CreativeWork',
+          "@context": "https://schema.org",
+          "@type": "CreativeWork",
           name: title,
           description: loc(project.summary, lang),
           image: project.coverImage,
@@ -231,7 +250,7 @@ export function ProjectPage() {
         <div className="mt-14 grid gap-12 md:grid-cols-12">
           <div className="space-y-4 md:col-span-7">
             <p className="text-xs font-medium uppercase tracking-[.2em] text-[#6b7078]">
-              {t('admin.fSummary')}
+              {t("admin.fSummary")}
             </p>
             <p className="text-lg leading-relaxed text-[#33363b] md:text-xl">{loc(project.summary, lang)}</p>
           </div>

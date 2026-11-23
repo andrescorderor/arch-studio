@@ -552,7 +552,7 @@ function Dashboard() {
       </div>
 
       <div role="tablist" className="mb-8 flex gap-2 overflow-x-auto border-b border-[#e6e3de] pb-3 [scrollbar-width:none]">
-        {(['blogs', 'portfolios', 'projects', 'settings'] as AdminTab[]).map((k) => (
+        {(['blogs'] as AdminTab[]).map((k) => (
           <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)}
             className={`min-h-11 shrink-0 rounded-full px-5 text-xs font-medium uppercase tracking-wider transition ${tab === k ? 'bg-[#33363b] text-white' : 'border border-[#e6e3de] bg-[#faf9f7] text-[#6b7078] hover:text-[#33363b]'}`}>
             {t(`admin.tabs.${k}`)}

@@ -1,6 +1,7 @@
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { KeyRound } from 'lucide-react';
 import { Navbar } from './Navbar';
 import { FloatingContactBar } from './FloatingContactBar';
 import { CustomCursor } from './CustomCursor';
@@ -166,9 +167,14 @@ export function Layout() {
               <Link to="/aviso-de-privacidad" className="transition-colors hover:text-white">
                 {t('footer.privacy')}
               </Link>
-              {/* Acceso al panel exclusivamente desde el footer */}
-              <Link to="/admin" className="transition-colors hover:text-white">
-                {t('footer.adminAccess')}
+              {/* Acceso discreto al panel exclusivamente desde el footer */}
+              <Link
+                to="/admin"
+                aria-label={t('footer.adminAccess')}
+                title={t('footer.adminAccess')}
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 text-[#c5c3bf]/70 transition-all hover:border-white/40 hover:text-white"
+              >
+                <KeyRound className="h-3.5 w-3.5" />
               </Link>
             </div>
           </div>

@@ -53,6 +53,7 @@ Por cada reconocimiento que quieran mostrar:
   - [ ] Número de **WhatsApp** donde llegarán los mensajes.
   - [ ] **Correo electrónico** receptor (y teléfono público si aplica).
   - [ ] Definir si las consultas llegarán por **WhatsApp, Correo o ambos**.
-- [ ] **Dominio web:** 2 o 3 opciones de nombre (ej. `medelsa.mx`, `medelsaarquitectura.com`) para revisar disponibilidad y costo.
+- [ ] **Dominio web existente:** Confirmar quién tiene el acceso/administración del dominio actual de **Medelsa** (usado en sus correos corporativos) para configurar los registros DNS hacia la nueva plataforma.
+- [ ] **Contenido base:** El cliente entregará la información de marca y definirá qué material proporciona por portafolio y proyecto; el resto de la redacción editorial se trabaja a partir de esa base.
 - [ ] **Idiomas (ES / EN / JA):** Confirmar si proveerán las traducciones al inglés/japonés o si se dejan traducciones base para su visto bueno.
 - [ ] **Aviso de privacidad:** Razón social y correo para derechos ARCO (LFPDPPP).

@@ -15,7 +15,9 @@ export function About() {
   const { t, i18n } = useTranslation();
   const lang = i18n.language;
   const { settings } = useSiteData();
-  const rawText = loc(settings.aboutText, lang) || `${t('about.p1')}\n\n${t('about.p2')}\n\n${t('about.p3')}`;
+  const rawText =
+    loc(settings.aboutText, lang) ||
+    `${t("about.p1")}\n\n${t("about.p2")}\n\n${t("about.p3")}`;
   const paragraphs = rawText
     .split(/\n\s*\n/)
     .map((p) => p.trim())
@@ -23,7 +25,11 @@ export function About() {
 
   return (
     <>
-      <Seo title={t('seo.about.title')} description={t('seo.about.description')} path="/nosotros" />
+      <Seo
+        title={t("seo.about.title")}
+        description={t("seo.about.description")}
+        path="/nosotros"
+      />
       <section className="mx-auto max-w-screen-2xl px-5 pb-28 pt-36 md:px-7 md:pt-44">
         <p className="text-xs font-medium tracking-[.12em] text-[var(--primary)]">
           Medelsa. · León, Guanajuato
@@ -64,14 +70,23 @@ export function About() {
   );
 }
 
-const MENTION_FILTERS: Array<'Todos' | MentionCategory> = ['Todos', 'Premios', 'Publicaciones', 'Concursos'];
-const FALLBACK_IMAGES = ['/images/res-1.png', '/images/civic-1.png', '/images/corp-1.png'];
+const MENTION_FILTERS: Array<"Todos" | MentionCategory> = [
+  "Todos",
+  "Premios",
+  "Publicaciones",
+  "Concursos",
+];
+const FALLBACK_IMAGES = [
+  "/images/res-1.png",
+  "/images/civic-1.png",
+  "/images/corp-1.png",
+];
 
 /** Menciones, Publicaciones y Concursos (con métricas, obra en prensa destacada, filtros y vista previa 1:1 con v0). */
 export function Awards() {
   const { t } = useTranslation();
   const { settings } = useSiteData();
-  const [filter, setFilter] = useState<'Todos' | MentionCategory>('Todos');
+  const [filter, setFilter] = useState<"Todos" | MentionCategory>("Todos");
 
   const sorted = useMemo(
     () =>
@@ -79,37 +94,47 @@ export function Awards() {
         .filter((m) => m.title.trim())
         .slice()
         .sort((a, b) => Number(b.year) - Number(a.year)),
-    [settings.mentions]
+    [settings.mentions],
   );
 
-  const filtered = sorted.filter((m) => filter === 'Todos' || m.type === filter);
+  const filtered = sorted.filter(
+    (m) => filter === "Todos" || m.type === filter,
+  );
   const featured = sorted[0];
-  const counts = (['Premios', 'Publicaciones', 'Concursos'] as MentionCategory[]).map((type) => ({
+  const counts = (
+    ["Premios", "Publicaciones", "Concursos"] as MentionCategory[]
+  ).map((type) => ({
     type,
     count: sorted.filter((m) => m.type === type).length,
   }));
 
   return (
     <>
-      <Seo title={t('seo.awards.title')} description={t('seo.awards.description')} path="/menciones" />
+      <Seo
+        title={t("seo.awards.title")}
+        description={t("seo.awards.description")}
+        path="/menciones"
+      />
       <section className="mx-auto max-w-screen-2xl px-5 pb-32 pt-36 md:px-7 md:pt-44">
         <div className="grid gap-10 border-b border-[#e6e3de] pb-12 md:grid-cols-12 md:items-end md:gap-6 md:pb-16">
           <div className="md:col-span-8">
             <p className="text-xs font-medium tracking-[.12em] text-[var(--primary)]">
-              Medelsa. · {t('awards.badge')}
+              Medelsa. · {t("awards.badge")}
             </p>
             <h1 className="mt-5 text-[clamp(3.5rem,14vw,10rem)] font-medium uppercase leading-[.86] tracking-[-.07em] text-[#33363b]">
-              {t('nav.awards')}
+              {t("nav.awards")}
               <span className="text-[var(--primary)]">.</span>
             </h1>
-            <p className="mt-7 max-w-xl text-lg leading-relaxed text-[#6b7078]">{t('awards.subtitle')}</p>
+            <p className="mt-7 max-w-xl text-lg leading-relaxed text-[#6b7078]">
+              {t("awards.subtitle")}
+            </p>
           </div>
 
           <dl className="grid grid-cols-3 gap-4 md:col-span-4 md:gap-5">
             {counts.map(({ type, count }) => (
               <div key={type} className="border-t border-[#e6e3de] pt-3">
                 <dd className="font-mono text-3xl tracking-tight text-[#33363b] md:text-4xl">
-                  {String(count).padStart(2, '0')}
+                  {String(count).padStart(2, "0")}
                 </dd>
                 <dt className="mt-2 text-[10px] font-medium uppercase leading-tight tracking-[.12em] text-[#6b7078]">
                   {type}
@@ -123,12 +148,12 @@ export function Awards() {
         {featured && (
           <article className="grid overflow-hidden border-b border-[#e6e3de] py-8 md:grid-cols-2 md:gap-10 md:py-12">
             <Link
-              to={featured.href || '/portafolios/residencial/casa-basalto'}
+              to={featured.href || "/portafolios/residencial/casa-basalto"}
               data-cursor="view"
               className="group relative block min-h-64 overflow-hidden bg-[#faf9f7] md:min-h-[24rem]"
             >
               <img
-                src={featured.image || '/images/res-1.png'}
+                src={featured.image || "/images/res-1.png"}
                 alt={featured.title}
                 data-curtain-reveal="true"
                 className="h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-tectonic)] group-hover:scale-[1.03]"
@@ -177,8 +202,8 @@ export function Awards() {
                 onClick={() => setFilter(cat)}
                 className={`min-h-11 rounded-full border px-4 text-xs font-medium uppercase tracking-wide transition-colors ${
                   active
-                    ? 'border-[var(--primary)] bg-[var(--primary)] text-white'
-                    : 'border-[#e6e3de] bg-[#faf9f7] text-[#6b7078] hover:border-[var(--primary)] hover:text-[#33363b]'
+                    ? "border-[var(--primary)] bg-[var(--primary)] text-white"
+                    : "border-[#e6e3de] bg-[#faf9f7] text-[#6b7078] hover:border-[var(--primary)] hover:text-[#33363b]"
                 }`}
               >
                 {cat}{' '}
@@ -191,11 +216,12 @@ export function Awards() {
         {/* Listado cronológico con vista previa flotante en hover */}
         <ol className="mt-4 border-t border-[#e6e3de]">
           {filtered.map((m, idx) => {
-            const thumb = m.image || FALLBACK_IMAGES[idx % FALLBACK_IMAGES.length];
+            const thumb =
+              m.image || FALLBACK_IMAGES[idx % FALLBACK_IMAGES.length];
             return (
               <li key={m.id}>
                 <Link
-                  to={m.href || '/portafolios/residencial/casa-basalto'}
+                  to={m.href || "/portafolios/residencial/casa-basalto"}
                   className="group relative grid grid-cols-1 gap-3 border-b border-[#e6e3de] py-7 transition-colors duration-300 hover:bg-[var(--primary)]/[.04] sm:grid-cols-[5rem_8rem_minmax(0,1fr)_2rem] sm:items-center sm:gap-5 sm:px-3"
                 >
                   <span className="font-mono text-sm tabular-nums text-[#6b7078]">{m.year}</span>
@@ -218,7 +244,11 @@ export function Awards() {
                     aria-hidden="true"
                     className="pointer-events-none absolute right-12 top-1/2 z-10 hidden h-28 w-44 -translate-y-1/2 translate-x-2 overflow-hidden border border-[#e6e3de] bg-[#faf9f7] opacity-0 shadow-xl transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 lg:block"
                   >
-                    <img src={thumb} alt="" className="h-full w-full object-cover" />
+                    <img
+                      src={thumb}
+                      alt=""
+                      className="h-full w-full object-cover"
+                    />
                   </div>
                 </Link>
               </li>
@@ -238,7 +268,11 @@ export function Blog() {
 
   return (
     <>
-      <Seo title={t('seo.blog.title')} description={t('seo.blog.description')} path="/blog" />
+      <Seo
+        title={t("seo.blog.title")}
+        description={t("seo.blog.description")}
+        path="/blog"
+      />
       <section className="mx-auto max-w-screen-2xl px-5 pb-28 pt-36 md:px-7 md:pt-44">
         <p className="text-xs font-medium tracking-[.12em] text-[var(--primary)]">
           Medelsa. · {t('blog.badge')}
@@ -326,12 +360,12 @@ export function BlogPostPage() {
         type="article"
         path={`/blog/${post.slug}`}
         jsonLd={{
-          '@context': 'https://schema.org',
-          '@type': 'Article',
+          "@context": "https://schema.org",
+          "@type": "Article",
           headline: title,
           datePublished: post.publishedAt,
           image: post.coverImage,
-          author: { '@type': 'Organization', name: SITE.name },
+          author: { "@type": "Organization", name: SITE.name },
         }}
       />
       <article className="mx-auto max-w-screen-2xl px-5 pb-28 pt-36 md:px-7 md:pt-44">
@@ -379,14 +413,18 @@ export function Contact() {
 
   return (
     <>
-      <Seo title={t('seo.contact.title')} description={t('seo.contact.description')} path="/contacto" />
+      <Seo
+        title={t("seo.contact.title")}
+        description={t("seo.contact.description")}
+        path="/contacto"
+      />
       <section className="mx-auto max-w-screen-2xl px-5 pb-28 pt-36 md:px-7 md:pt-44">
         <div className="max-w-4xl">
           <p className="text-xs font-medium tracking-[.12em] text-[var(--primary)]">
             Medelsa. · León, Guanajuato
           </p>
           <h1 className="mt-5 text-[clamp(4rem,18vw,14rem)] font-medium uppercase leading-[.82] tracking-[-.06em] text-[#33363b]">
-            {t('nav.contact')}
+            {t("nav.contact")}
             <span className="text-[var(--primary)]">.</span>
           </h1>
           <p className="mt-8 max-w-xl text-lg leading-relaxed text-[#6b7078]">{t('contact.description')}</p>
@@ -425,7 +463,7 @@ export function Contact() {
               <div>
                 <p className="text-xs font-medium uppercase tracking-[.2em] text-[#6b7078]">WhatsApp</p>
                 <a
-                  href={`https://wa.me/${settings.whatsapp.replace(/\D/g, '')}`}
+                  href={`https://wa.me/${settings.whatsapp.replace(/\D/g, "")}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-2 inline-flex min-h-10 items-center font-medium text-[#33363b] transition-colors hover:text-[var(--primary)]"
@@ -451,17 +489,29 @@ export function Privacy() {
   const { t } = useTranslation();
   return (
     <>
-      <Seo title={t('seo.privacy.title')} description={t('seo.privacy.description')} path="/aviso-de-privacidad" />
+      <Seo
+        title={t("seo.privacy.title")}
+        description={t("seo.privacy.description")}
+        path="/aviso-de-privacidad"
+      />
       <section className="mx-auto max-w-3xl px-5 pb-28 pt-36 md:px-7 md:pt-44">
-        <p className="text-xs font-medium uppercase tracking-[.2em] text-[var(--primary)]">{t('footer.privacy')}</p>
-        <h1 className="mt-4 text-4xl font-medium tracking-tight text-[#33363b] sm:text-5xl">{t('privacy.title')}</h1>
-        <p className="mt-2 text-xs text-[#6b7078]">{t('privacy.updated')}</p>
+        <p className="text-xs font-medium uppercase tracking-[.2em] text-[var(--primary)]">
+          {t("footer.privacy")}
+        </p>
+        <h1 className="mt-4 text-4xl font-medium tracking-tight text-[#33363b] sm:text-5xl">
+          {t("privacy.title")}
+        </h1>
+        <p className="mt-2 text-xs text-[#6b7078]">{t("privacy.updated")}</p>
 
         <div className="mt-10 space-y-8">
           {[1, 2, 3, 4].map((n) => (
             <div key={n}>
-              <h2 className="text-lg font-medium text-[#33363b]">{t(`privacy.s${n}Title`)}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#6b7078]">{t(`privacy.s${n}Text`)}</p>
+              <h2 className="text-lg font-medium text-[#33363b]">
+                {t(`privacy.s${n}Title`)}
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-[#6b7078]">
+                {t(`privacy.s${n}Text`)}
+              </p>
             </div>
           ))}
         </div>
