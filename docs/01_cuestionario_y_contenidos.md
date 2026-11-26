@@ -8,7 +8,7 @@ Este documento concentra las preguntas estratégicas pendientes por responder (p
 
 ### A. Identidad y Marca
 1. **Nombre comercial y registro:** ¿Cuál es el nombre exacto de la firma de arquitectura y cómo debe figurar legalmente (ej. S.A. de C.V., Studio, Taller)?
-2. **Propuesta de valor y filosofía de diseño:** ¿Cuál es el manifiesto o enfoque rector del despacho? (Ej. bioclimática, tectónica contemporánea, minimalismo mexicano, arquitectura de paisaje o residencial de lujo).
+2. **Propuesta de valor y filosofía de diseño:** ¿Cuál es el manifiesto o enfoque rector del estudio? (Ej. bioclimática, tectónica contemporánea, minimalismo mexicano, arquitectura de paisaje o residencial de lujo).
 3. **Nombre y segmentación de los 3 Portafolios:**
    - ¿Qué nombre y concepto tiene cada uno de los 3 portafolios? (Ej. *Residencial Premium*, *Corporativo/Comercial*, *Urbanismo/Intervención Paisajística*).
    - ¿A qué perfil de cliente va dirigido cada portafolio en particular?

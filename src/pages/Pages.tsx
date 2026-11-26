@@ -406,7 +406,7 @@ export function BlogPostPage() {
   );
 }
 
-/** Contacto: datos del despacho + formulario protagonista en contenedor grafito #33363b 1:1 con v0. */
+/** Contacto: datos del estudio + formulario protagonista en contenedor grafito #33363b 1:1 con v0. */
 export function Contact() {
   const { t } = useTranslation();
   const { settings } = useSiteData();
@@ -433,7 +433,7 @@ export function Contact() {
         <div className="mt-14 grid gap-8 lg:grid-cols-12 lg:gap-6">
           <address className="flex flex-col gap-5 border-t border-[#e6e3de] pt-6 text-sm not-italic leading-relaxed lg:col-span-3">
             <div>
-              <p className="text-xs font-medium tracking-[.12em] text-[#6b7078]">Medelsa. · Despacho</p>
+              <p className="text-xs font-medium tracking-[.12em] text-[#6b7078]">Medelsa. · Estudio</p>
               <p className="mt-2 font-medium text-[#33363b]">{settings.location}</p>
             </div>
 

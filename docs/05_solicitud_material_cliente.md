@@ -12,10 +12,10 @@
 
 ---
 
-## 📁 02. Nosotros (El Despacho)
+## 📁 02. Nosotros (El Estudio)
 - [ ] **Fotografía principal:** Foto del equipo, estudio o mesa de trabajo en alta resolución (horizontal).
 - [ ] **Semblanza:** 2 a 3 párrafos sobre quién es **Medelsa**, su enfoque y filosofía.
-- [ ] **Valores y método de trabajo:** 3 pilares clave del despacho (opcional si desean destacarlo).
+- [ ] **Valores y método de trabajo:** 3 pilares clave del estudio (opcional si desean destacarlo).
 - [ ] **Ubicación y cobertura:** Dirección o zona en León, Gto. y alcance nacional.
 
 ---

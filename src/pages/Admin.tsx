@@ -134,7 +134,7 @@ function ModalShell({ title, onClose, onSave, saving, children }: { title: strin
   );
 }
 
-/** Login limpio: sin la frase "El despacho, en tus manos." */
+/** Login limpio sin subtítulo promocional. */
 function Login() {
   const { t } = useTranslation();
   const { login } = useAuth();

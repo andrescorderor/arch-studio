@@ -5,11 +5,11 @@
 2. Escribe tu **correo** y **contraseña** → **Ingresar**.
 3. Para salir: **Cerrar sesión** (arriba a la derecha del panel).
 
-> Solo los correos autorizados por el despacho pueden editar. Las cuentas se crean en Firebase Authentication.
+> Solo los correos autorizados por el estudio pueden editar. Las cuentas se crean en Firebase Authentication.
 
 ## 2. Pestañas del panel
 El panel cuenta con tres secciones conectadas a la base de datos gratuita (Firestore):
-- **Blogs:** artículos y ensayos del despacho.
+- **Blogs:** artículos y ensayos del estudio.
 - **Portafolios:** categorías principales (aparecen en el menú desplegable de *Portafolios* y en `/portafolios`).
 - **Proyectos:** obras individuales asociadas a cada portafolio.
 

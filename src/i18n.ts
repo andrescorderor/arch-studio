@@ -71,7 +71,7 @@ const es = {
   about: {
     badge: 'Nosotros',
     title: 'Medelsa · Estudio de arquitectura',
-    p1: 'Medelsa es un despacho independiente con sede en León, Guanajuato. Trabajamos entre vivienda, hospitalidad y proyectos públicos con una práctica rigurosa, material y atenta al contexto.',
+    p1: 'Medelsa es un estudio de arquitectura independiente con sede en León, Guanajuato. Trabajamos entre vivienda, hospitalidad y proyectos públicos con una práctica rigurosa, material y atenta al contexto.',
     p2: 'Cada encargo comienza escuchando: al sitio, a quienes lo habitan y a quienes lo harán posible. Colaboramos de cerca con clientes, ingenieros y constructores desde la primera conversación hasta la entrega.',
     p3: 'Creemos en una arquitectura honesta, capaz de construir pertenencia y permanecer en el tiempo.',
   },
@@ -103,7 +103,7 @@ const es = {
     write: 'Escribir mensaje',
   },
   cta: {
-    title: 'Contacto del despacho',
+    title: 'Contacto del estudio',
     subtitle: 'Respuesta directa de Medelsa',
     open: 'Escribir mensaje',
     formTitle: 'Envíanos un mensaje',
@@ -132,7 +132,7 @@ const es = {
     adminAccess: 'Admin',
     letsTalk: 'Hablemos',
     availability: 'Proyectos en todo México',
-    studio: '(Despacho)',
+    studio: '(Estudio)',
     direct: '(Directo)',
     backToTop: 'Volver arriba ↑',
   },
@@ -243,7 +243,7 @@ const es = {
   seo: {
     home: {
       title: 'Medelsa. — Arquitectura desde León, México',
-      description: 'Despacho de arquitectura en León, Guanajuato con operación en todo México: portafolios residencial, corporativo y espacio público.',
+      description: 'Estudio de arquitectura en León, Guanajuato con operación en todo México: portafolios residencial, corporativo y espacio público.',
     },
     portfolios: {
       title: 'Portafolios — Medelsa.',
