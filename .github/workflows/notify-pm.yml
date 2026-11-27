@@ -14,5 +14,5 @@ jobs:
           curl -fsSL -X POST \
             -H "Accept: application/vnd.github+json" \
             -H "Authorization: Bearer ${{ secrets.PM_DISPATCH_TOKEN }}" \
-            https://api.github.com/repos/andrescorderor/pm-medelsa/dispatches \
+            https://api.github.com/repos/andrescorderor/propuesta-medelsa/dispatches \
             -d '{"event_type":"code-updated"}'
