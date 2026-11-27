@@ -1,0 +1,18 @@
+name: Notify Uanify AI PM Agent
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  notify-pm:
+    runs-on: ubuntu-latest
+    if: ${{ secrets.PM_DISPATCH_TOKEN != '' }}
+    steps:
+      - name: Trigger AI PM Sync in Private PM Repo
+        run: |
+          curl -fsSL -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${{ secrets.PM_DISPATCH_TOKEN }}" \
+            https://api.github.com/repos/andrescorderor/pm-medelsa/dispatches \
+            -d '{"event_type":"code-updated"}'
