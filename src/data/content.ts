@@ -34,6 +34,8 @@ export interface PortfolioItem {
   coverImage: string;
 }
 
+export type ProjectLayoutVariant = 'sketch-spread' | 'monograph' | 'blueprint-grid';
+
 export interface ArchitecturalProject {
   id: string;
   portfolio: PortfolioId;
@@ -46,6 +48,19 @@ export interface ArchitecturalProject {
   materials: LText;
   coverImage: string;
   gallery: string[];
+  status?: LText;
+  client?: string;
+  planImage?: string;
+  renders?: string[];
+  facadeImages?: string[];
+  sectionsImages?: string[];
+  layoutVariant?: ProjectLayoutVariant;
+}
+
+export interface BlogCategory {
+  id: string;
+  orderIndex: number;
+  name: LText;
 }
 
 export interface BlogPost {
@@ -53,11 +68,75 @@ export interface BlogPost {
   slug: string;
   publishedAt: string;
   orderIndex: number;
+  categoryId?: string;
   coverImage: string;
   title: LText;
   excerpt: LText;
   contentHtml: LText;
 }
+
+export interface TeamMember {
+  id: string;
+  name: string;
+  role: LText;
+  bio: LText;
+  photo: string;
+}
+
+export type BrandPaletteId = 'naranja-gris' | 'bauhaus' | 'barragan';
+
+export interface BrandPaletteOption {
+  id: BrandPaletteId;
+  label: string;
+  bg: string;
+  surface: string;
+  ink: string;
+  muted: string;
+  primary: string;
+  secondary: string;
+  tertiary?: string;
+}
+
+export const BRAND_PALETTES: BrandPaletteOption[] = [
+  {
+    id: 'naranja-gris',
+    label: 'Naranja · Gris · Blanco',
+    bg: '#f7f6f4',
+    surface: '#ffffff',
+    ink: '#33363b',
+    muted: '#6b7078',
+    primary: '#e85d26',
+    secondary: '#52565c',
+  },
+  {
+    id: 'bauhaus',
+    label: 'Bauhaus',
+    bg: '#f4f1ea',
+    surface: '#fbf9f4',
+    ink: '#22252a',
+    muted: '#5e626a',
+    primary: '#d6362c',
+    secondary: '#1d4e89',
+    tertiary: '#e6b325',
+  },
+  {
+    id: 'barragan',
+    label: 'Luis Barragán',
+    bg: '#f5efe6',
+    surface: '#fcf8f2',
+    ink: '#2e2926',
+    muted: '#6e645e',
+    primary: '#d82b72',
+    secondary: '#d96b27',
+    tertiary: '#1e4d91',
+  },
+];
+
+export const INITIAL_BLOG_CATEGORIES: BlogCategory[] = [
+  { id: 'procesos', orderIndex: 1, name: { es: 'Procesos', en: 'Processes', ja: 'プロセス' } },
+  { id: 'materialidad', orderIndex: 2, name: { es: 'Materialidad', en: 'Materiality', ja: '素材性' } },
+  { id: 'ensayos', orderIndex: 3, name: { es: 'Ensayos', en: 'Essays', ja: 'エッセイ' } },
+];
 
 export type MentionCategory = 'Premios' | 'Publicaciones' | 'Concursos';
 
@@ -74,6 +153,7 @@ export interface MentionItem {
 export interface SiteSettings {
   id: string;
   accentColor: string;
+  paletteId?: BrandPaletteId;
   whatsapp: string;
   email: string;
   phone: string;
@@ -82,6 +162,7 @@ export interface SiteSettings {
   emailEnabled: boolean;
   aboutImage: string;
   aboutText: LText;
+  team?: TeamMember[];
   mentions: MentionItem[];
 }
 
@@ -335,6 +416,42 @@ export const INITIAL_SETTINGS: SiteSettings = {
   whatsappEnabled: true,
   emailEnabled: true,
   aboutImage: '/images/studio.png',
+  paletteId: 'naranja-gris',
+  team: [
+    {
+      id: 'tm-1',
+      name: 'Socio Director 01',
+      role: { es: 'Dirección de Arquitectura', en: 'Architecture Director', ja: '建築ディレクター' },
+      bio: {
+        es: 'Lidera la visión conceptual y el trazo arquitectónico del estudio, integrando contexto, luz y rigor estructural en cada proyecto.',
+        en: 'Leads the conceptual vision and architectural design of the studio, uniting context, light, and structural rigor.',
+        ja: '光・文脈・構造の精度を融合させ、スタジオの建築ビジョンを統括します。',
+      },
+      photo: '/images/studio.png',
+    },
+    {
+      id: 'tm-2',
+      name: 'Socio Director 02',
+      role: { es: 'Dirección de Proyecto y Obra', en: 'Project & Construction Director', ja: 'プロジェクト・施工統括' },
+      bio: {
+        es: 'Coordina el desarrollo ejecutivo, la materialidad y el seguimiento en obra para garantizar precisión constructiva de principio a fin.',
+        en: 'Oversees technical development, materiality, and on-site execution for end-to-end architectural precision.',
+        ja: '実施設計から現場監理までを一貫して指揮し、確かな施工品質を実現します。',
+      },
+      photo: '/images/studio.png',
+    },
+    {
+      id: 'tm-3',
+      name: 'Socio Director 03',
+      role: { es: 'Estrategia y Desarrollo Espacial', en: 'Strategy & Spatial Design', ja: '空間戦略・デザイン' },
+      bio: {
+        es: 'Impulsa la investigación espacial, interiores y relación con clientes para transformar cada encargo en una pieza singular.',
+        en: 'Drives spatial research, interiors, and client collaboration to turn each commission into a singular work.',
+        ja: '空間リサーチとクライアント対話を通じて、唯一無二の建築体験を創出します。',
+      },
+      photo: '/images/studio.png',
+    },
+  ],
   aboutText: {
     es: 'Medelsa es un estudio de arquitectura independiente con sede en León, Guanajuato. Trabajamos entre vivienda, espacios corporativos y proyectos públicos con una práctica rigurosa, material y profundamente atenta al contexto.\n\nCada encargo comienza escuchando: al sitio, a quienes lo habitan y a quienes lo harán posible. Colaboramos de cerca con clientes, ingenieros y constructores desde la primera conversación hasta la entrega.\n\nCreemos en una arquitectura honesta, capaz de construir pertenencia y permanecer en el tiempo.',
     en: 'Medelsa is an independent architecture practice based in León, Guanajuato, working across Mexico. We design homes, corporate spaces and public buildings through a rigorous, material-focused practice attentive to context.\n\nEvery commission begins with listening: to the site, to those who inhabit it and to those who will build it. We collaborate closely with clients, engineers and builders from the first conversation to completion.\n\nWe believe in honest architecture capable of creating belonging and enduring over time.',

@@ -1,7 +1,7 @@
 import { collection, getDocs, getDoc, doc, setDoc, deleteDoc, writeBatch } from 'firebase/firestore';
 import { db } from './firebase';
 import { INITIAL_SETTINGS, normalizePortfolioId } from '../data/content';
-import type { ArchitecturalProject, BlogPost, PortfolioItem, SiteSettings } from '../data/content';
+import type { ArchitecturalProject, BlogCategory, BlogPost, PortfolioItem, SiteSettings } from '../data/content';
 
 const byOrder = <T extends { orderIndex: number }>(a: T, b: T) => a.orderIndex - b.orderIndex;
 
@@ -31,6 +31,12 @@ export const getAllBlogs = () => getOrdered<BlogPost>('blogs');
 export const saveBlog = (b: BlogPost) => saveItem('blogs', b);
 export const deleteBlog = (id: string) => deleteItem('blogs', id);
 export const reorderBlogs = (list: BlogPost[]) => reorderItems('blogs', list);
+
+// Categorías de Blog
+export const getAllBlogCategories = () => getOrdered<BlogCategory>('blogCategories');
+export const saveBlogCategory = (c: BlogCategory) => saveItem('blogCategories', c);
+export const deleteBlogCategory = (id: string) => deleteItem('blogCategories', id);
+export const reorderBlogCategories = (list: BlogCategory[]) => reorderItems('blogCategories', list);
 
 // Portafolios / Categorías
 export const getAllPortfolios = async (): Promise<PortfolioItem[]> => {
